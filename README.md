@@ -39,7 +39,7 @@ Needs Node.js 23.6+.
 
 ```
 npm ci
-npm run build    # dist/local-redact-engine.html and dist/SHA256SUMS
+npm run build    # dist/local-redact-engine.html and dist/SHA256SUMS (first run downloads the 70 MB model)
 npm run check    # fast tests; npm run e2e tests the built page in browsers
 npm run eval     # accuracy on the development sets
 ```

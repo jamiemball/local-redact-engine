@@ -4,7 +4,9 @@
 #   1. The tokenizer and labels come from CobuildX PII Extractor 68M on Hugging Face, at a pinned revision and SHA-256.
 #   2. The 8-bit model is exported here from the published weights with eval/model/export-cbx.py and must match the
 #      SHA-256 in app/build/pins.json. That needs Python 3.10 or later; torch, transformers and onnx are installed
-#      into .cache/venv, never into your system Python. MODEL_URL=... downloads a copy instead, checked the same way.
+#      into .cache/venv, never into your system Python.
+#   The build first tries the copy attached to the repo's `model-cbx-68m` GitHub release (checked against the same pin)
+#   and only exports if that fails. MODEL_URL=... downloads from elsewhere; MODEL_URL=export forces the export.
 set -eu
 cd "$(dirname "$0")/../.."
 REPO=CobuildX-AI/cbx-pii-extractor-68M
@@ -12,7 +14,7 @@ REV=e054303532bddfc916e5892fc436860fd8e3c200
 SRC=.cache/hf/cbx-pii-extractor-68M
 OUT=.cache/models/cbx-68m
 PIN=$(node -p 'require("./app/build/pins.json").model')
-URL=${MODEL_URL:-export}
+URL=${MODEL_URL:-$(node -p 'require("./package.json").config.repo')/releases/download/model-cbx-68m/model_int8w.onnx}
 mkdir -p "$SRC" "$OUT"
 
 get() {   # get <sha256> <file>: download from Hugging Face unless already there, then check
