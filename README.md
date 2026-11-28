@@ -44,6 +44,14 @@ npm run check    # fast tests; npm run e2e tests the built page in browsers
 npm run eval     # accuracy on the development sets
 ```
 
+The skill's assets are committed (`node skill/build-assets.ts` regenerates them after changing
+`shared/`). To install it, copy the folder into Claude Code (`cp -r skill/local-redact-engine ~/.claude/skills/`) or
+zip it for upload in Claude.ai (**Settings → Capabilities → Skills**):
+
+```
+cd skill && zip -r ../dist/local-redact-engine-skill.zip local-redact-engine -x '*/tests/*' '*__pycache__*'
+```
+
 ## Host it yourself on Cloudflare
 
 Workers limit files to 25 MiB, so a small Worker in [`deploy/cloudflare`](deploy/cloudflare) serves the page from R2.
