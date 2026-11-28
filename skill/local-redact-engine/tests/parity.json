@@ -1,0 +1,315 @@
+[
+ {
+  "text": "## Slide 1\n\nProject Kestrel: board update\n\nAcquisition of Halcyon Robotics Ltd\n\nLead: Maeve Sullivan\n\n**Speaker notes:**\n\nDo not share: Maeve prefers 07700 900123.\n\n## Slide 2\n\nTeam\n\n| Name | Email |\n| --- | --- |\n| Jonas Becker | jonas.becker@halcyon-robotics.com |\n\n<!-- notes: [\"Speaker notes on 1 slide were included so they get redacted.\",\"1 image was removed (images inside PowerPoint files are not read).\"] -->\n",
+  "rules": [
+   [
+    "EMAIL",
+    "jonas.becker@halcyon-robotics.com"
+   ],
+   [
+    "PHONE",
+    "07700 900123"
+   ],
+   [
+    "PROJECT",
+    "Kestrel"
+   ]
+  ],
+  "fields": [
+   [
+    "PERSON",
+    "Jonas Becker"
+   ]
+  ]
+ },
+ {
+  "text": "| Client name | Account number | Postcode |\n| --- | --- | --- |\n| Marta Kowalczyk | 00412345 | M20 6RT |\n| Hughes, Gareth | 00098765 | CF10 1EP |\n\n<!-- notes: [] -->\n",
+  "rules": [
+   [
+    "ADDRESS",
+    "M20 6RT"
+   ],
+   [
+    "ADDRESS",
+    "CF10 1EP"
+   ]
+  ],
+  "fields": [
+   [
+    "PERSON",
+    "Marta Kowalczyk"
+   ],
+   [
+    "REFERENCE",
+    "00412345"
+   ],
+   [
+    "ADDRESS",
+    "M20 6RT"
+   ],
+   [
+    "PERSON",
+    "Hughes, Gareth"
+   ],
+   [
+    "REFERENCE",
+    "00098765"
+   ],
+   [
+    "ADDRESS",
+    "CF10 1EP"
+   ]
+  ]
+ },
+ {
+  "text": "Brookfield Lettings\nTenant reference for Mr Oluwaseun Adeyemi\nCurrent address: 22 Larch Close, Leeds LS6 2QW\nNI number: JT 41 52 63 D\nHe paid rent on time throughout his tenancy.\n\n---\n\nPage two: contact lettings@brookfield-lettings.co.uk\n\n<!-- notes: [\"Document properties (metadata) were dropped.\"] -->\n",
+  "rules": [
+   [
+    "EMAIL",
+    "lettings@brookfield-lettings.co.uk"
+   ],
+   [
+    "NATIONAL_ID",
+    "JT 41 52 63 D"
+   ],
+   [
+    "NATIONAL_ID",
+    "JT 41 52 63 D"
+   ],
+   [
+    "ADDRESS",
+    "LS6 2QW"
+   ],
+   [
+    "ADDRESS",
+    "22 Larch Close"
+   ]
+  ],
+  "fields": [
+   [
+    "ADDRESS",
+    "22 Larch Close, Leeds LS6 2QW"
+   ],
+   [
+    "REFERENCE",
+    "JT 41 52 63 D"
+   ]
+  ]
+ },
+ {
+  "text": "# Disciplinary hearing outcome\n\nDear Ms Harriet Okonjo, the panel met on 4 March.[^1]\n\nYour manager Dominic Ashworth attended. The outcome is a written warning.\n\n- Bring your union representative.\n\n[image removed]\n\n| Employee Name | NI number |\n| --- | --- |\n| Harriet Okonjo | QQ 12 34 56 C |\n\nField: link text\n\n## Headers and footers\n\nCall 020 7946 0321\n\nCalloway & Pike LLP - Confidential\n\n## Footnotes\n\n[^1]: Contact harriet.okonjo@example.co.uk for the minutes.\n\n<!-- notes: [\"Headers and footers were included so they get redacted.\",\"Footnotes were included.\",\"Comments were dropped.\",\"Deleted tracked changes were dropped.\",\"1 embedded image was removed (images inside Word files are not read).\"] -->\n",
+  "rules": [
+   [
+    "EMAIL",
+    "harriet.okonjo@example.co.uk"
+   ],
+   [
+    "NATIONAL_ID",
+    "QQ 12 34 56 C"
+   ],
+   [
+    "PHONE",
+    "020 7946 0321"
+   ]
+  ],
+  "fields": [
+   [
+    "PERSON",
+    "Harriet Okonjo"
+   ],
+   [
+    "REFERENCE",
+    "QQ 12 34 56 C"
+   ]
+  ]
+ },
+ {
+  "text": "# Call notes\n\nSpoke to **Fiona Gallagher** at Arden Vale Capital.\n\n```\napi_key = \"sk-live-4f9a8b7c6d5e4f3a2b1c\"\n```\n\n<!-- notes: [] -->\n",
+  "rules": [
+   [
+    "SECRET",
+    "sk-live-4f9a8b7c6d5e4f3a2b1c"
+   ],
+   [
+    "SECRET",
+    "\"sk-live-4f9a8b7c6d5e4f3a2b1c\""
+   ]
+  ],
+  "fields": []
+ },
+ {
+  "text": "## Sheet: Staff\n\n| Employee Name | NI Number | Start date | Notes | Total |\n| --- | --- | --- | --- | --- |\n| Priya Raman | AB 12 34 56 C | 2024-01-08 | Hybrid |  |\n| Tomasz Wiśniewski | CE 98 76 54 A | 2023-06-19 | Hidden row follows |  |\n| Hidden Rowperson | JG 11 22 33 B | 2022-02-01 |  |  |\n\n## Sheet: Payroll (hidden)\n\n| Account | Sort code |\n| --- | --- |\n| 41234567 | 20-45-67 |\n\n<!-- notes: [\"1 hidden sheet was included.\",\"Hidden rows and columns were included (1 rows, 0 columns).\",\"2 sheets, 6 rows. Formulas were replaced by their values.\"] -->\n",
+  "rules": [
+   [
+    "FINANCIAL_ACCOUNT",
+    "20-45-67"
+   ],
+   [
+    "NATIONAL_ID",
+    "AB 12 34 56 C"
+   ],
+   [
+    "NATIONAL_ID",
+    "CE 98 76 54 A"
+   ],
+   [
+    "NATIONAL_ID",
+    "JG 11 22 33 B"
+   ],
+   [
+    "NATIONAL_ID",
+    "AB 12 34 56 C"
+   ],
+   [
+    "NATIONAL_ID",
+    "CE 98 76 54 A"
+   ],
+   [
+    "NATIONAL_ID",
+    "JG 11 22 33 B"
+   ],
+   [
+    "DATE",
+    "2024-01-08"
+   ],
+   [
+    "DATE",
+    "2023-06-19"
+   ],
+   [
+    "DATE",
+    "2022-02-01"
+   ],
+   [
+    "DATE",
+    "20-45-67"
+   ]
+  ],
+  "fields": [
+   [
+    "PERSON",
+    "Priya Raman"
+   ],
+   [
+    "REFERENCE",
+    "AB 12 34 56 C"
+   ],
+   [
+    "PERSON",
+    "Tomasz Wiśniewski"
+   ],
+   [
+    "REFERENCE",
+    "CE 98 76 54 A"
+   ],
+   [
+    "PERSON",
+    "Hidden Rowperson"
+   ],
+   [
+    "REFERENCE",
+    "JG 11 22 33 B"
+   ],
+   [
+    "REFERENCE",
+    "41234567"
+   ],
+   [
+    "REFERENCE",
+    "20-45-67"
+   ]
+  ]
+ },
+ {
+  "text": "Can withdraw without penalty at age 59½.",
+  "rules": [
+   [
+    "AGE",
+    "age 59"
+   ]
+  ],
+  "fields": []
+ },
+ {
+  "text": "Address: 〒150-0002 東京都渋谷区渋谷2-24-12",
+  "rules": [
+   [
+    "DATE",
+    "2-24-12"
+   ]
+  ],
+  "fields": [
+   [
+    "ADDRESS",
+    "〒150-0002 東京都渋谷区渋谷2-24-12"
+   ]
+  ]
+ },
+ {
+  "text": "BENEFICIARY ACCOUNT NUMBER:\n5639032797\n\nSWIFT/BIC:\nBOFAUS3N\n",
+  "rules": [],
+  "fields": [
+   [
+    "REFERENCE",
+    "5639032797"
+   ]
+  ]
+ },
+ {
+  "text": "5. Date of birth\n08/09/2001\n\nunder policy\n554892130. We will notify you",
+  "rules": [
+   [
+    "DATE",
+    "08/09/2001"
+   ]
+  ],
+  "fields": []
+ },
+ {
+  "text": "| Employee name | Benedict Kovács |\n| --- | --- |\n| Department | Finance |\n| Phone | 028 9649 6878 |\n| NHS number | 854-701-2419 |",
+  "rules": [
+   [
+    "NATIONAL_ID",
+    "854-701-2419"
+   ],
+   [
+    "PHONE",
+    "028 9649 6878"
+   ],
+   [
+    "PHONE",
+    "854-701-2419"
+   ]
+  ],
+  "fields": [
+   [
+    "PERSON",
+    "Benedict Kovács"
+   ],
+   [
+    "REFERENCE",
+    "854-701-2419"
+   ]
+  ]
+ },
+ {
+  "text": "Card Number: **** 1234 (Last 4 digits)\nName of Organization: Maryland Office - Consumer Protection",
+  "rules": [],
+  "fields": [
+   [
+    "ORGANISATION",
+    "Maryland Office"
+   ]
+  ]
+ },
+ {
+  "text": "| Last Name | Notes |\n| --- | --- |\n| Okafor | fine |",
+  "rules": [],
+  "fields": [
+   [
+    "PERSON",
+    "Okafor"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+// Deploy: see "Hosting it on Cloudflare" in the README.
+{
+  "name": "local-redact-engine",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "r2_buckets": [{ "binding": "PAGE", "bucket_name": "local-redact-engine" }]
+}

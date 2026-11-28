@@ -1,0 +1,44 @@
+{
+  "name": "local-redact-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Redact sensitive data on your own device, before it goes anywhere.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "node --test app/test/core.test.ts app/test/formats.test.ts",
+    "eval": "node eval/run.ts",
+    "names": "node shared/names/build-names.mjs",
+    "build": "node app/build/build.ts",
+    "private-check": "node app/build/build.ts --private-check",
+    "check": "npm run typecheck && npm test && python3 -m unittest discover -s skill/local-redact-engine/tests && node skill/build-assets.ts --check && node prompts/build-prompt.ts --check",
+    "e2e": "playwright test",
+    "e2e:local": "playwright test --project=chromium --project=webkit"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "fflate": "0.8.3",
+    "onnxruntime-web": "1.23.2",
+    "pdfjs-dist": "5.4.394",
+    "tesseract.js": "6.0.1",
+    "tesseract.js-core": "6.1.2",
+    "xlsx": "file:vendor/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.81",
+    "@playwright/test": "1.56.1",
+    "@types/node": "24.10.1",
+    "axe-core": "4.11.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "config": {
+    "repo": "https://github.com/jamiemball/local-redact-engine",
+    "author": "https://www.linkedin.com/in/jamiemball/"
+  }
+}

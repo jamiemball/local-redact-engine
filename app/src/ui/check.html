@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+{{THEME}}
+<title>Private check · Local Redact Engine</title>
+<style>{{CSS}}
+.ck-doc { border-top: 1px solid var(--line); padding: var(--s5) 0; }
+.ck-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-bottom: var(--s3); }
+.ck-head .nm { font-weight: 500; flex: 1; min-width: 200px; }
+.ck-head select { height: var(--h); font: inherit; color: var(--ink); background: var(--box); border: 1px solid var(--edge); padding: 0 var(--s2); }
+.reader mark.wrong { text-decoration: line-through; background: none; border-bottom-style: dashed; }
+.reader mark.new { box-shadow: 0 0 0 2px var(--accent); }
+.reader .missed { background: none; border-bottom: 2px solid var(--error); }
+.totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(144px, 1fr)); gap: var(--s3); margin: var(--s5) 0; }
+.totals div { background: var(--well); padding: var(--s3) var(--s4); }
+.totals b { display: block; font-size: var(--t4); font-weight: 400; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.chips .chip { padding-right: var(--s3); }
+.chips:empty { display: none; }
+.intro { display: grid; gap: var(--s3); max-width: 46em; margin-bottom: var(--s5); }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="head">
+  <h1 class="title" style="font-size: var(--t3); font-weight: 500;">Private check</h1>
+</header>
+<main id="main" class="box">
+  <div class="panel">
+    <div id="box" class="body">
+      <div class="intro">
+        <p>Drop your documents. For each one: <strong>click a highlight</strong> that should not have been redacted, and <strong>select text</strong> that should have been. Then <em>Save results</em>: the file holds counts only, never text, names or values.</p>
+        <p class="types">Your answers are kept in this browser as hashes and positions (no text), so the next version only shows what changed. <span id="engine" class="engine" role="status"></span></p>
+        <div class="addrow"><label class="btn" for="pick">Browse files</label><input id="pick" type="file" multiple class="sr" accept=".pdf,.docx,.xlsx,.xls,.ods,.csv,.pptx,.md,.markdown,.txt,.png,.jpg,.jpeg"><ul id="chips" class="chips"></ul></div>
+      </div>
+      <div id="totals" class="totals" aria-live="polite"></div>
+      <div id="docs"></div>
+    </div>
+    <div class="cmd"><button id="forget" class="btn ghost" type="button">Forget everything</button><span class="grow"></span><button id="next" class="btn" type="button" hidden>Next change</button><button id="save" class="btn primary big" type="button" disabled>Save results</button></div>
+  </div>
+</main>
+<footer class="foot"><p class="local">Runs in this browser tab. Your files are never uploaded.</p><button id="theme" class="theme" type="button" aria-label="Switch theme"><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button></footer>
+</div>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+{{SCRIPTS}}
+</body>
+</html>

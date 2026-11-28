@@ -1,0 +1,15 @@
+Local Redact Engine accuracy, 2026-11-27, default settings
+
+set         docs  recall  leaking  wrong/1k  wrong %  clean untouched  public kept
+v2-dev       300   99.3%     6.0%       0.9     1.1%     84.0% of 100        99.2%
+v2-test      300   98.7%    14.5%       1.7     1.9%     87.0% of 100        98.4%
+v1           150   98.3%    23.3%       0.9     0.6%                -       100.0%
+tab           40  100.0%     0.0%       2.7    10.4%                -        90.4%
+public       342   88.6%    36.7%       3.6    11.4%      83.3% of 12            -
+rb-real      101   84.0%    58.7%       8.9    38.3%        0.0% of 9        93.7%
+rb-synth      99   92.2%    63.9%      47.2    42.5%        0.0% of 2        85.3%
+clean        100       -        -       1.6   100.0%     64.0% of 100            -
+
+recall: must-redact items with every letter and digit masked. leaking: documents with any item not fully masked.
+wrong: redactions that cover nothing sensitive (per 1,000 words, and as a share of all redactions).
+clean untouched: documents with nothing to redact that come out unchanged. public kept: public names, products and links left readable.

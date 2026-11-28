@@ -1,0 +1,473 @@
+{
+ "about": "Generated from shared/rules by skill/build-assets.ts. Do not edit.",
+ "categories": [
+  "PERSON",
+  "ORGANISATION",
+  "PROJECT",
+  "EMAIL",
+  "PHONE",
+  "URL",
+  "IP_ADDRESS",
+  "ADDRESS",
+  "LOCATION",
+  "NATIONAL_ID",
+  "FINANCIAL_ACCOUNT",
+  "REFERENCE",
+  "DATE_OF_BIRTH",
+  "AGE",
+  "HEALTH",
+  "ETHNICITY",
+  "RELIGION",
+  "POLITICS",
+  "SEXUALITY",
+  "TRADE_UNION",
+  "BIOMETRIC",
+  "CRIMINAL",
+  "SECRET",
+  "INTERNAL_HOST",
+  "JOB_TITLE",
+  "DATE",
+  "MONEY"
+ ],
+ "key": {
+  "dataFormat": "local-redact-engine-key-data"
+ },
+ "macros": {
+  "MONTHS": "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?"
+ },
+ "rules": [
+  {
+   "id": "email",
+   "category": "EMAIL",
+   "pattern": "[\\p{L}\\p{N}._%+'-]{1,64}@[\\p{L}\\p{N}-]{1,63}(?:\\.[\\p{L}\\p{N}-]{1,63}){0,8}\\.\\p{L}{2,24}",
+   "flags": "u"
+  },
+  {
+   "id": "social-handle",
+   "category": "PERSON",
+   "pattern": "(?<![\\w.@/])@(?<v>[A-Za-z0-9_](?:[A-Za-z0-9_.]{1,28}[A-Za-z0-9_]))\\b(?!\\.[a-z]{2,}\\b|@)",
+   "flags": "",
+   "contextPattern": "\\b(?:instagram|twitter|tiktok|snapchat|x|threads|bluesky|telegram|handle|account|username|messaged|dm(?:'d|ed)?|follow(?:ed)?|tagged|as|by|from|to)\\b[^\\n]{0,20}$",
+   "window": 40
+  },
+  {
+   "id": "url",
+   "category": "URL",
+   "pattern": "\\b(?:https?:\\/\\/|www\\.)[^\\s<>\"'()]+[^\\s<>\"'().,;:!?]",
+   "flags": "i",
+   "trimPunct": true
+  },
+  {
+   "id": "url-other-scheme",
+   "category": "URL",
+   "pattern": "\\b(?:mailto:|ftp:\\/\\/|sftp:\\/\\/|smb:\\/\\/|file:\\/\\/\\/?)[^\\s<>\"'()]+[^\\s<>\"'().,;:!?]",
+   "flags": "i",
+   "trimPunct": true
+  },
+  {
+   "id": "connection-string",
+   "category": "SECRET",
+   "pattern": "\\b(?:postgres(?:ql)?|mysql|mongodb(?:\\+srv)?|redis|amqp|mssql|jdbc:[a-z]+):\\/\\/[^\\s<>\"']+",
+   "flags": "i",
+   "trimPunct": true
+  },
+  {
+   "id": "cookie",
+   "category": "SECRET",
+   "pattern": "\\b[\\w.-]{1,40}=[^\\s;=]{6,}(?:;\\s*(?:Path=[^\\s;]*|Domain=[^\\s;]*|Expires=[^;\\n]*?GMT|Max-Age=\\d+|HttpOnly|Secure|SameSite=\\w+))+",
+   "flags": "",
+   "trimPunct": true
+  },
+  {
+   "id": "internal-host",
+   "category": "INTERNAL_HOST",
+   "pattern": "\\b(?:[a-z0-9-]{1,63}\\.){1,8}(?:internal|local|corp|lan|intranet|localdomain)(?:\\.[a-z0-9-]{1,63}){0,4}\\b",
+   "flags": "i"
+  },
+  {
+   "id": "user-path",
+   "category": "INTERNAL_HOST",
+   "pattern": "\\b(?:[A-Za-z]:\\\\|\\\\\\\\)[^\\s\"'<>|]+|\\/(?:home|Users)\\/(?!(?:www|root|admin|shared|Shared|Guest|guest|runner|user|username|me|you|name|USER|USERNAME|Library|Public|example|alice|bob|jdoe|johndoe|janedoe|yourname|your-name|USERNAME)\\b)[A-Za-z0-9._-]+(?:\\/[^\\s\"'<>]*)?",
+   "flags": ""
+  },
+  {
+   "id": "ipv4",
+   "category": "IP_ADDRESS",
+   "pattern": "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b",
+   "flags": ""
+  },
+  {
+   "id": "ipv6",
+   "category": "IP_ADDRESS",
+   "pattern": "\\b(?:[0-9a-f]{1,4}:){3,7}[0-9a-f]{1,4}\\b|\\b(?:[0-9a-f]{1,4}:){1,6}:(?:[0-9a-f]{1,4})?\\b",
+   "flags": "i",
+   "validate": "ipv6Like"
+  },
+  {
+   "id": "mac-address",
+   "category": "REFERENCE",
+   "pattern": "\\b(?:[0-9A-F]{2}[:-]){5}[0-9A-F]{2}\\b",
+   "flags": "i"
+  },
+  {
+   "id": "card",
+   "category": "FINANCIAL_ACCOUNT",
+   "pattern": "\\b(?:\\d[ -]?){12,18}\\d\\b",
+   "flags": "",
+   "validate": "luhn"
+  },
+  {
+   "id": "iban",
+   "category": "FINANCIAL_ACCOUNT",
+   "pattern": "\\b[A-Z]{2}\\d{2}(?: ?[A-Z0-9]){11,30}\\b",
+   "flags": "",
+   "validate": "iban"
+  },
+  {
+   "id": "aba-routing",
+   "category": "FINANCIAL_ACCOUNT",
+   "pattern": "\\b\\d{9}\\b",
+   "flags": "",
+   "validate": "aba",
+   "context": "routing|aba|transit|rtn"
+  },
+  {
+   "id": "swift-bic",
+   "category": "FINANCIAL_ACCOUNT",
+   "pattern": "\\b[A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?\\b",
+   "flags": "",
+   "context": "swift|bic"
+  },
+  {
+   "id": "sort-code",
+   "category": "FINANCIAL_ACCOUNT",
+   "pattern": "\\b\\d{2}-\\d{2}-\\d{2}\\b",
+   "flags": "",
+   "contextPattern": "sort[\\s\\S]{0,300}$",
+   "window": 320
+  },
+  {
+   "id": "account-number",
+   "category": "FINANCIAL_ACCOUNT",
+   "pattern": "\\b\\d{6,17}\\b",
+   "flags": "",
+   "context": "account|acct|a\\/c|iban|bban|card"
+  },
+  {
+   "id": "us-ssn",
+   "category": "NATIONAL_ID",
+   "pattern": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+   "flags": "",
+   "validate": "ssn"
+  },
+  {
+   "id": "us-ssn-spaced",
+   "category": "NATIONAL_ID",
+   "pattern": "\\b\\d{3} \\d{2} \\d{4}\\b",
+   "flags": "",
+   "context": "ssn|social security"
+  },
+  {
+   "id": "uk-ni",
+   "category": "NATIONAL_ID",
+   "pattern": "\\b[A-CEGHJ-PR-TW-Z]{2} ?\\d{2} ?\\d{2} ?\\d{2} ?[A-D]\\b",
+   "flags": ""
+  },
+  {
+   "id": "uk-nhs",
+   "category": "NATIONAL_ID",
+   "pattern": "\\b\\d{3}[ -]?\\d{3}[ -]?\\d{4}\\b",
+   "flags": "",
+   "context": "nhs"
+  },
+  {
+   "id": "ni-like",
+   "category": "NATIONAL_ID",
+   "pattern": "\\b[A-Z]{2} ?\\d{2} ?\\d{2} ?\\d{2} ?[A-D]\\b",
+   "flags": "",
+   "confidence": "medium"
+  },
+  {
+   "id": "api-key",
+   "category": "SECRET",
+   "pattern": "\\b(?:sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|xox[abpr]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}|eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{5,})\\b",
+   "flags": "",
+   "trimPunct": true
+  },
+  {
+   "id": "password-value",
+   "category": "SECRET",
+   "pattern": "\\b(?:password|passwd|pwd|passcode|api[ _-]?key|secret|token)\\b(?: is)?[^\\n\\w]{0,12}?(?<v>[^\\s,;/]{6,64})",
+   "flags": "i",
+   "validate": "secretLike",
+   "trimPunct": true
+  },
+  {
+   "id": "pin-value",
+   "category": "SECRET",
+   "pattern": "\\b(?:pin|cvv|cvc|security code)\\b(?: is| number)?[^\\n\\w]{0,12}?(?<v>\\d{3,8})\\b",
+   "flags": "i",
+   "trimPunct": true
+  },
+  {
+   "id": "high-entropy",
+   "category": "SECRET",
+   "pattern": "\\b(?=[A-Za-z0-9+/_-]{24,256}\\b)(?=[^\\s]{0,256}\\d)(?=[^\\s]{0,256}[a-z])(?=[^\\s]{0,256}[A-Z])[A-Za-z0-9+/_-]{24,256}={0,2}",
+   "flags": "",
+   "trimPunct": true
+  },
+  {
+   "id": "phone",
+   "category": "PHONE",
+   "pattern": "(?<![\\w+])(?:\\+\\d{1,3}[\\s.-]?)?(?:\\(?\\d{2,5}\\)?[\\s.-]?)\\d{3,4}[\\s.-]?\\d{3,4}(?:\\s?(?:x|ext\\.?)\\s?\\d{1,5})?(?!\\w)",
+   "flags": "i",
+   "minDigits": 10,
+   "validate": "phoneShape"
+  },
+  {
+   "id": "uk-postcode",
+   "category": "ADDRESS",
+   "pattern": "\\b[A-Z]{1,2}\\d[A-Z\\d]? ?\\d[A-Z]{2}\\b",
+   "flags": ""
+  },
+  {
+   "id": "street",
+   "category": "ADDRESS",
+   "pattern": "\\b\\d{1,5}(?: [A-Z][a-z]+){1,4} (?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Drive|Dr|Boulevard|Blvd|Court|Ct|Place|Pl|Way|Close|Crescent|Terrace|Square|Sq|Highway|Hwy|Parkway|Pkwy)\\b\\.?",
+   "flags": ""
+  },
+  {
+   "id": "us-zip",
+   "category": "ADDRESS",
+   "pattern": "\\b[A-Z]{2},? (?<v>\\d{5}(?:-\\d{4})?)\\b",
+   "flags": ""
+  },
+  {
+   "id": "dob",
+   "category": "DATE_OF_BIRTH",
+   "pattern": "\\b(?:\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}(?:st|nd|rd|th)?(?: of)? (?:{{MONTHS}}),? \\d{4}|(?:{{MONTHS}}) \\d{1,2}(?:st|nd|rd|th)?,? \\d{4}|(?:{{MONTHS}}) \\d{4}|\\b(?:19|20)\\d{2})\\b",
+   "flags": "",
+   "context": "born|birth|dob|d\\.o\\.b"
+  },
+  {
+   "id": "date",
+   "category": "DATE",
+   "pattern": "\\b(?:\\d{4}-\\d{2}-\\d{2}(?:[T ]\\d{2}:\\d{2}(?::\\d{2})?Z?)?|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{1,2}(?:st|nd|rd|th)?(?: of)? (?:{{MONTHS}}),? \\d{4}|(?:{{MONTHS}}) \\d{1,2}(?:st|nd|rd|th)?,? \\d{4}|(?:{{MONTHS}}) \\d{4})\\b",
+   "flags": ""
+  },
+  {
+   "id": "time",
+   "category": "DATE",
+   "pattern": "\\b(?:[01]?\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d)?(?:\\s?[AaPp]\\.?[Mm]\\.?)?\\b",
+   "flags": ""
+  },
+  {
+   "id": "age",
+   "category": "AGE",
+   "pattern": "\\b(?:aged?|age:)\\s*\\d{1,3}\\b|\\b\\d{1,3}[- ]years?[- ]old\\b",
+   "flags": "i"
+  },
+  {
+   "id": "money",
+   "category": "MONEY",
+   "pattern": "(?:[£$€¥]|\\b(?:GBP|USD|EUR|CHF)\\s?)\\d[\\d,]*(?:\\.\\d+)?(?:\\s?(?:bn|m|k|million|billion|thousand))?\\b|\\b\\d[\\d,]*(?:\\.\\d+)?\\s?(?:GBP|USD|EUR|CHF|dollars|pounds|euros)\\b",
+   "flags": "i"
+  },
+  {
+   "id": "coordinates",
+   "category": "LOCATION",
+   "pattern": "\\b-?\\d{1,2}\\.\\d{3,}\\s*,\\s*-?\\d{1,3}\\.\\d{3,}\\b",
+   "flags": ""
+  },
+  {
+   "id": "vin",
+   "category": "REFERENCE",
+   "pattern": "\\b[A-HJ-NPR-Z0-9]{17}\\b",
+   "flags": "",
+   "validate": "hasDigitAndUpper"
+  },
+  {
+   "id": "code",
+   "category": "REFERENCE",
+   "pattern": "\\b(?!\\d{4}-\\d{2}-\\d{2}T\\d)(?!\\d+Z\\b)(?=[A-Z0-9-]{0,60}\\d)(?=[A-Z0-9-]{0,60}[A-Z])[A-Z0-9][A-Z0-9-]{4,60}[A-Z0-9]\\b",
+   "flags": "",
+   "confidence": "medium",
+   "minDigits": 2
+  },
+  {
+   "id": "long-number",
+   "category": "REFERENCE",
+   "pattern": "\\b\\d{6,}\\b",
+   "flags": "",
+   "confidence": "medium",
+   "contextPattern": "(?:\\b(?:no|nos|number|num|account|acct|a\\/c|id|ref|reference|customer|client|member|policy|case|claim|order|invoice|ticket|booking|patient|employee|staff|payroll|student|pupil|supporter|licen[cs]e|passport|certificate|serial|registration|reg|utr|tax|vat|sim|imei|card|phone|tel|mobile|fax)\\b|#)[^\\n\\d]{0,25}$",
+   "window": 40
+  },
+  {
+   "id": "case-number",
+   "category": "REFERENCE",
+   "pattern": "\\b\\d+\\/\\d{2,4}\\b",
+   "flags": "",
+   "context": "no\\.|application|case|ref"
+  },
+  {
+   "id": "project-codename",
+   "category": "PROJECT",
+   "pattern": "\\b(?:Project|Operation|Codename|Code name)\\s+(?!(?:Management|Manager|Managers|Board|Plan|Plans|Team|Teams|Lead|Leads|Leader|Office|Initiation|Brief|Charter|Sponsor|Delivery|Closure|Review|Reviews|Update|Updates|Status|Overview|Summary|Report|Reports|Scope|Timeline|Budget|Risk|Risks|Phase|Stage|Gate|Proposal|Description|Name|Title|Code|Number|Ref|Reference|Owner|Owners|Support|Coordinator|Officer|Director|Assistant|Engineer|Work|Workers|Funding|Grant|Costs|Cost|Tracker|Log|Register|Documentation|Requirements|Goals|Objectives|Outcomes|Milestones|Schedule|Resources|Approval|Kick-off|Kickoff|Meeting|Meetings|Group|Groups|Steering|Partners|Partner|Site|Sites|Area|Areas|Details|Information|Planning|Management Office|Gutenberg|Jupyter)\\b)(?<v>\\p{Lu}[\\p{L}-]{2,})",
+   "flags": "u"
+  },
+  {
+   "id": "uk-vat",
+   "category": "REFERENCE",
+   "pattern": "\\bGB ?\\d{3} ?\\d{4} ?\\d{2}(?: ?\\d{3})?\\b",
+   "flags": ""
+  },
+  {
+   "id": "special-category-phrase",
+   "category": "HEALTH",
+   "pattern": "\\b(?:maternity|paternity|adoption|shared parental) leave\\b|\\bpregnan(?:t|cy)\\b|\\bsick(?:ness)? (?:leave|absence|note)\\b|\\bsigned off sick\\b|\\bfit note\\b|\\boccupational health referral\\b|\\breasonable adjustments?\\b",
+   "flags": "i"
+  },
+  {
+   "id": "health-condition",
+   "category": "HEALTH",
+   "pattern": "\\b(?:type [12] diabetes|diabetes|depression|post-?natal depression|postpartum depression|clinical depression|anxiety(?: disorder)?|panic attacks?|bipolar(?: disorder)?|schizophrenia|psychosis|post-traumatic stress(?: disorder)?|obsessive[- ]compulsive disorder|autism(?: spectrum (?:disorder|condition))?|autistic|asperger['’]?s(?: syndrome)?|dyslexia|dyspraxia|dyscalculia|epilepsy|seizures|multiple sclerosis|parkinson['’]?s(?: disease)?|alzheimer['’]?s(?: disease)?|(?:vascular |frontotemporal )?dementia|motor neurone disease|cancer|leukaemia|leukemia|lymphoma|(?:breast|prostate|bowel|lung|skin|ovarian|cervical) cancer|melanoma|tumou?r|chemotherapy|radiotherapy|hepatitis [abc]|long covid|chronic fatigue syndrome|fibromyalgia|(?:rheumatoid |osteo)?arthritis|lupus|crohn['’]?s(?: disease)?|ulcerative colitis|irritable bowel syndrome|coeliac disease|celiac disease|asthma|emphysema|heart disease|heart failure|heart attack|stroke|angina|hypertension|high blood pressure|arrhythmia|atrial fibrillation|migraines?|stammer|stutter|tinnitus|hearing loss|deaf(?:ness)?|sight loss|visual impairment|blind(?:ness)?|cerebral palsy|spina bifida|muscular dystrophy|eating disorder|anorexia(?: nervosa)?|bulimia|binge eating disorder|alcoholism|alcohol dependency|alcohol addiction|drug addiction|substance misuse|self-harm|self harm|suicidal(?: thoughts| ideation)?|suicide attempt|miscarriage|stillbirth|ivf treatment|fertility treatment|endometriosis|polycystic ovary syndrome|menopause|perimenopause|stress-related illness|work-related stress|burnout|back injury|slipped disc|herniated disc|prolapsed disc|(?:hip|knee|shoulder) replacement|broken (?:arm|leg|wrist|ankle|hip|collarbone)|fractured (?:arm|leg|wrist|ankle|hip|skull|spine)|concussion|brain injury|spinal (?:cord )?injury|whiplash|sciatica|kidney disease|kidney failure|dialysis|organ transplant|liver disease|cirrhosis|sickle cell(?: disease| anaemia)?|thalassaemia|haemophilia|cystic fibrosis|down['’]?s syndrome|tourette['’]?s(?: syndrome)?|learning disabilit(?:y|ies)|speech and language (?:need|needs|difficult(?:y|ies)|disorder)|global developmental delay|attention deficit hyperactivity disorder|personality disorder|borderline personality disorder|agoraphobia|social anxiety|insomnia|sleep apnoea|narcolepsy|diverticulitis|gallstones|appendicitis|pneumonia|tuberculosis|meningitis|sepsis|shingles|glaucoma|cataracts?|macular degeneration|osteoporosis|gout|psoriasis|eczema|lymphoedema|thyroid (?:disease|condition)|hypothyroidism|hyperthyroidism|addison['’]?s disease|cushing['’]?s(?: syndrome)?|huntington['’]?s(?: disease)?|ataxia|motor neuron disease|als|chronic pain|chronic pain syndrome|pregnancy complications|pre-eclampsia|gestational diabetes|hyperemesis(?: gravidarum)?)\\b",
+   "flags": "i"
+  },
+  {
+   "id": "health-abbreviation",
+   "category": "HEALTH",
+   "pattern": "\\b(?:HIV|AIDS|IBS|OCD|ADHD|PTSD|COPD|IVF|ME\\/CFS|CFS|ASD|MND|CKD|DVT|PCOS|BPD|GAD|SAD|PND|IBD|TBI)\\b",
+   "flags": ""
+  },
+  {
+   "id": "medication",
+   "category": "HEALTH",
+   "pattern": "\\b(?:sertraline|citalopram|escitalopram|fluoxetine|paroxetine|mirtazapine|venlafaxine|duloxetine|amitriptyline|nortriptyline|trazodone|bupropion|lithium|quetiapine|olanzapine|risperidone|aripiprazole|clozapine|haloperidol|diazepam|lorazepam|temazepam|zopiclone|pregabalin|gabapentin|methylphenidate|lisdexamfetamine|atomoxetine|levothyroxine|metformin|gliclazide|insulin|sitagliptin|empagliflozin|dapagliflozin|atorvastatin|simvastatin|rosuvastatin|ramipril|lisinopril|amlodipine|bisoprolol|atenolol|propranolol|losartan|candesartan|bendroflumethiazide|furosemide|warfarin|apixaban|rivaroxaban|edoxaban|clopidogrel|aspirin 75\\s?mg|omeprazole|lansoprazole|salbutamol|beclometasone|fluticasone|budesonide|montelukast|prednisolone|methotrexate|hydroxychloroquine|sulfasalazine|adalimumab|etanercept|infliximab|azathioprine|tamoxifen|letrozole|anastrozole|morphine|oxycodone|codeine|tramadol|naproxen|co-codamol|levetiracetam|lamotrigine|sodium valproate|carbamazepine|topiramate|sumatriptan|donepezil|memantine|levodopa|co-careldopa|ropinirole|pramipexole|methadone|buprenorphine|naltrexone|disulfiram|acamprosate|antiretrovirals?|truvada|PrEP|hormone replacement therapy|HRT|testosterone|oestrogen|estradiol|antidepressants?|antipsychotics?|anti-epileptics?|chemotherapy drugs?)\\b(?:\\s?\\d+(?:\\.\\d+)?\\s?(?:mg|mcg|micrograms|g|ml|units))?",
+   "flags": "i"
+  },
+  {
+   "id": "recovery-phrase",
+   "category": "SECRET",
+   "pattern": "\\b(?:seed|recovery|backup|mnemonic|secret)(?: phrase| words?| mnemonics?)\\b[^\\n\\w]{0,12}(?<v>(?:\\d{1,2}[.)]?\\s*)?[a-z]{3,10}(?:[\\s,]+(?:\\d{1,2}[.)]?\\s*)?[a-z]{3,10}){11,23})",
+   "flags": "i"
+  },
+  {
+   "id": "internal-host-context",
+   "category": "INTERNAL_HOST",
+   "pattern": "\\b(?:server|host|hostname|machine|signed in to|logged (?:in|on) to|ssh(?: to)?|connect(?:ed)? to|rdp to|mounted from|share on)\\s+(?<v>[a-z][a-z0-9-]*\\d[a-z0-9-]*(?:\\.[a-z0-9-]+){1,6})",
+   "flags": ""
+  },
+  {
+   "id": "trade-union-named",
+   "category": "TRADE_UNION",
+   "pattern": "\\b(?:[Mm]ember of|[Rr]ep(?:resentative)? (?:from|for)|[Ss]teward (?:for|with)|[Jj]oined)\\s(?<v>Unite|UNISON|Unison|GMB|RCN|NEU|NASUWT|PCS|Usdaw|USDAW|CWU|BMA|UCU|RMT|ASLEF|TSSA|NUJ|BECTU|Prospect|Equity|FDA|EIS|NIPSA)\\b",
+   "flags": ""
+  },
+  {
+   "id": "trade-union-near",
+   "category": "TRADE_UNION",
+   "pattern": "\\b(?:Unite|UNISON|Unison|GMB|RCN|NEU|NASUWT|PCS|Usdaw|USDAW|CWU|BMA|UCU|RMT|ASLEF|TSSA|NUJ|BECTU|Prospect|Equity|FDA|EIS|NIPSA)\\b(?=[^\\n]{0,40}\\b(?:union|member|rep|representative|steward|branch)\\b)",
+   "flags": ""
+  },
+  {
+   "id": "trade-union-phrase",
+   "category": "TRADE_UNION",
+   "pattern": "\\b(?:trade )?union (?:member(?:ship)?|steward)\\b",
+   "flags": "i"
+  },
+  {
+   "id": "card-security-code",
+   "category": "SECRET",
+   "pattern": "\\b(?:cvv2?|cvc2?|cv2|csc|security code)\\b(?: code)?(?:,? which is| is| number| of)?[^\\n\\w]{0,12}?(?<v>\\d{3,4})\\b",
+   "flags": "i"
+  },
+  {
+   "id": "street-extra",
+   "category": "ADDRESS",
+   "pattern": "\\b\\d{1,5}[A-Za-z]?(?: [A-Z][a-z]+){1,4} (?:Gardens|Grove|Hill|Mews|Park|Rise|Row|Walk|Wharf|Yard|Green|Vale|View|Mount|Circus|Quay|Parade|Esplanade|Promenade|Embankment|Gate|Motorway|Expressway|Freeway|Trail|Path|Loop|Causeway|Plaza|Ridge|Heights|Meadow|Meadows|Fields|Croft|Chase|Approach|Broadway|Bank|Dale|Brow|Hollow|Cottages|Villas)\\b",
+   "flags": ""
+  },
+  {
+   "id": "blood-type",
+   "category": "HEALTH",
+   "pattern": "\\bblood (?:type|group)\\b(?: is| of)?[:\\s]{1,3}(?<v>(?:AB|A|B|O)\\s?(?:[+-]|pos(?:itive)?\\b|neg(?:ative)?\\b))",
+   "flags": "i"
+  },
+  {
+   "id": "org-heading",
+   "category": "ORGANISATION",
+   "pattern": "^#{0,6}[ \\t]*(?:\\|[ \\t]*)?(?<v>[A-Z][A-Za-z&'.]+(?:[ \\t](?:[A-Z][A-Za-z&'.]+|&)){0,4})[ \\t][-–—][ \\t](?=(?:[Pp]ayroll|PAYROLL|[Mm]inutes|MINUTES|[Bb]oard|BOARD|[Aa]nnual|ANNUAL|[Qq]uarterly|QUARTERLY|[Rr]eport|REPORT|[Aa]genda|AGENDA|[Bb]udget|BUDGET|[Ss]taff|STAFF|[Ee]mployee|EMPLOYEE|[Pp]olicy|POLICY|[Hh]andbook|[Ss]trategy|[Pp]roposal|[Ii]nvoice|INVOICE|[Ss]tatement)\\b)",
+   "flags": "m",
+   "validate": "orgName"
+  },
+  {
+   "id": "org-founder",
+   "category": "ORGANISATION",
+   "pattern": "\\b(?:[Ff]ounder|[Cc]o-founder|[Oo]wner|CEO|[Cc]hief [Ee]xecutive) of (?<v>[A-Z][\\w&'-]+(?: (?:[A-Z][\\w&'-]+|&)){0,3})",
+   "flags": ""
+  }
+ ],
+ "fields": {
+  "keys": [
+   {
+    "category": "PERSON",
+    "pattern": "^(?:(?:full|first|last|given|family|middle|sur|maiden|preferred|legal|client|customer|employee|staff|member|patient|tenant|landlord|applicant|claimant|policyholder|account holder|cardholder|beneficiary|borrower|guarantor|witness|contact|emergency contact|next of kin|insured|student|candidate|manager|supervisor|signatory)[ _-]?)?name$|^(?:employee|applicant|claimant|patient|tenant|landlord|policyholder|account holder|cardholder|beneficiary|borrower|guarantor|witness|contact person|next of kin|insured|signed by|prepared by|approved by|reviewed by|submitted by|requested by|attn|attention|signatory|assignee|owner)$"
+   },
+   {
+    "category": "ORGANISATION",
+    "pattern": "^(?:company|business|employer|organi[sz]ation|firm|firm[’']s|provider|vendor|supplier|client company|bank|insurer|lender|landlord company|agency|practice|school|university|institution|bill to|invoice to|sold to|insured|carrier|broker|contractor|subcontractor|tenant company|counterparty|name of organi[sz]ation|organi[sz]ation name|employer name|current employer|previous employer|company name)(?:[ _-]?name)?$"
+   },
+   {
+    "category": "REFERENCE",
+    "pattern": "^(?:(?:our |your )?ref(?:erence)?|ref\\.? ?no\\.?|account(?: no\\.?| number| id)?|policy(?: no\\.?| number| id)?|case(?: no\\.?| number| id)?|claim(?: no\\.?| number| id)?|invoice(?: no\\.?| number)?|member(?: no\\.?| number| id)|customer(?: no\\.?| number| id)|client(?: no\\.?| number| id)|employee(?: no\\.?| number| id)|staff(?: no\\.?| number| id)|patient(?: no\\.?| number| id)|mrn|medical record(?: no\\.?| number)|nhs(?: no\\.?| number)|ni(?: no\\.?| number)|national insurance(?: no\\.?| number)|ssn|social security(?: no\\.?| number)|passport(?: no\\.?| number)|licen[cs]e(?: no\\.?| number)|driver'?s licen[cs]e(?: no\\.?| number)?|tax(?: id| no\\.?| number| reference)|utr|vat(?: no\\.?| number)|iban|bban|swift(?: code)?|bic|sort code|routing(?: no\\.?| number)|card(?: no\\.?| number)|username|user ?id|login|password|pin|cvv|security code|ip address|device id|vehicle(?: reg(?:istration)?| id)|registration(?: no\\.?| number)?|(?:unique )?pupil(?: no\\.?| number)|upn|uln|unique learner number|student(?: no\\.?| number| id)|member(?:ship)?(?: no\\.?| number| id)?|supporter(?: no\\.?| number| id)|payroll(?: no\\.?| number| id)|order(?: no\\.?| number| id)|booking(?: no\\.?| number| ref(?:erence)?)|confirmation(?: no\\.?| number| code)?|ticket(?: no\\.?| number)|beneficiary number|health plan(?: beneficiary)? number|insurance(?: no\\.?| number)|dbs(?: certificate)?(?: no\\.?| number)?|company(?: no\\.?| number| reg(?:istration)?(?: no\\.?| number)?)|crn|ein|itin|sim(?: card)?(?: no\\.?| number)|imei|serial(?: no\\.?| number)|vin)$"
+   },
+   {
+    "category": "DATE_OF_BIRTH",
+    "pattern": "^(?:date of birth|dob|d\\.o\\.b\\.?|birth ?date|born)$"
+   },
+   {
+    "category": "ADDRESS",
+    "pattern": "^(?:(?:home|billing|shipping|postal|mailing|street|residential|correspondence|business|office|current|previous|permanent|stay)[ _-]?)?address(?: line ?\\d)?$|^(?:street|street and number|apt\\.?(?: no\\.?| number)?|apartment|flat|unit|suite|post ?code|zip(?: code)?|pin ?code|postal code)$"
+   },
+   {
+    "category": "PERSON",
+    "pattern": "^(?:payee|payer|account name|beneficiary name|tenant|landlord|guarantor|director|shareholder|next of kin|emergency contact|candidate|interviewee|interviewer|present|apologies|panel|attendees|user ?name|login name)$"
+   },
+   {
+    "category": "HEALTH",
+    "pattern": "^(?:blood (?:type|group)|diagnosis|medical conditions?|health conditions?|disability|allergies|medication|reason for absence|sickness reason)$"
+   },
+   {
+    "category": "LOCATION",
+    "pattern": "^(?:city|town|village|city ?/ ?town|city or town|county|province|state|region|place of birth|birth ?place|city of birth|town of birth|country of birth|city/town/village of birth|location|home town|hometown|place of residence|county of residence)$"
+   },
+   {
+    "category": "RELIGION",
+    "pattern": "^(?:religion|religious belief|religious beliefs|faith|denomination)$"
+   },
+   {
+    "category": "ETHNICITY",
+    "pattern": "^(?:ethnicity|ethnic origin|ethnic group|race|race ?/ ?ethnicity|race ethnicity|nationality and ethnicity)$"
+   },
+   {
+    "category": "SEXUALITY",
+    "pattern": "^(?:sexuality|sexual orientation)$"
+   },
+   {
+    "category": "POLITICS",
+    "pattern": "^(?:political (?:views?|opinions?|affiliation|party)|party membership)$"
+   },
+   {
+    "category": "TRADE_UNION",
+    "pattern": "^(?:trade union|union|union membership|union member)$"
+   },
+   {
+    "category": "PERSON",
+    "pattern": "^(?:fao|for the attention of|carer|key worker|social worker|caseworker|case worker|gp|consultant|doctor|nurse|teacher|class teacher|form tutor|line manager|chair|chaired by|reported by|raised by|completed by|author|owner|assigned to|contact|depositor|spouse|partner|parent|guardian|child|mother|father|son|daughter|husband|wife|referee|reference name|signature|signed|witness name|volunteer|attendee)$"
+   }
+  ],
+  "placeholderValue": "^(?:\\[.*\\]|n\\/?a|none|tbc|tbd|-+|_+|\\.{3,}|…|null|unknown|not applicable|yes|no)$",
+  "fieldLine": "^[ \\t>*-]*(?:\\*\\*|__)?([A-Za-z][A-Za-z .'/_-]{1,40}?)(?:\\*\\*|__)?\\s*[:：]\\s*(?:\\*\\*|__)?[ \\t]*([^\\n|]{1,120})$"
+ }
+}

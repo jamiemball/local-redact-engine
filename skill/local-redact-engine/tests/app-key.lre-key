@@ -1,0 +1,27 @@
+{
+ "format": "local-redact-engine-key-data",
+ "version": 1,
+ "created": "2026-11-27T15:37:45.302Z",
+ "entries": [
+  {
+   "token": "PERSON_1",
+   "category": "PERSON",
+   "value": "Priya Raman",
+   "variants": [
+    "Ms Raman"
+   ]
+  },
+  {
+   "token": "EMAIL_1",
+   "category": "EMAIL",
+   "value": "priya.raman@example.com",
+   "variants": []
+  },
+  {
+   "token": "ORGANISATION_1",
+   "category": "ORGANISATION",
+   "value": "Halcyon Robotics Ltd",
+   "variants": []
+  }
+ ]
+}

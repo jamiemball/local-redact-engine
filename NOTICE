@@ -1,0 +1,46 @@
+Local Redact Engine
+Copyright 2026 Jamie Ball.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or bundles the following third-party software and data.
+Each is used under its own licence, as listed.
+
+Software
+- ONNX Runtime Web 1.23.2 (onnxruntime-web), Copyright Microsoft Corporation. MIT License.
+- PDF.js 5.4.394 (pdfjs-dist), Copyright Mozilla Foundation. Apache License 2.0.
+  Includes OpenJPEG (BSD 2-Clause), compiled to WebAssembly by the PDF.js project.
+- Tesseract.js 6.0.1 and tesseract.js-core 6.1.2, Copyright Jerome Wu and contributors. Apache License 2.0.
+  Includes Tesseract OCR (Apache License 2.0) and Leptonica (BSD 2-Clause).
+- Tesseract English model, best_int (@tesseract.js-data/eng 1.0.0), from tesseract-ocr/tessdata_best. Apache License 2.0.
+- SheetJS Community Edition 0.20.3 (xlsx), Copyright SheetJS LLC. Apache License 2.0.
+- fflate 0.8.3, Copyright Arjun Barrett. MIT License.
+- Tokenizers for JavaScript 0.2.0 (@huggingface/tokenizers), Copyright Hugging Face. Apache License 2.0.
+
+Model
+- CobuildX PII Extractor 68M (CobuildX-AI/cbx-pii-extractor-68M), Copyright CobuildX. Apache License 2.0.
+  Built on ettin-encoder-68m (jhu-clsp), MIT License. The shipped file is our own weight-only 8-bit ONNX
+  export of the published full-precision model (see eval/model/export-cbx.py).
+
+Name and word lists (shared/names)
+- US Census Bureau, 1990 first names and 2010 surnames. Public domain (US government work).
+- Office for National Statistics, baby names in England and Wales. Contains public sector information
+  licensed under the Open Government Licence v3.0.
+- Wikidata given names and family names. CC0 1.0.
+- SCOWL (Spell Checker Oriented Word Lists), Copyright Kevin Atkinson and contributors, via the
+  wordlist-english package. Permissive licence; the SCOWL copyright notice is reproduced below.
+- Town and city names from GeoNames (cities15000, and the GB and IE populated places), by GeoNames
+  (www.geonames.org). Creative Commons Attribution 4.0 License. Reduced to a list of names.
+- Country names from the Unicode CLDR data in the JavaScript runtime (Intl.DisplayNames).
+  Unicode License v3.
+
+SCOWL notice
+  Copyright 2000-2019 by Kevin Atkinson
+  Permission to use, copy, modify, distribute and sell these word lists, the associated scripts,
+  the output created from the scripts, and its documentation for any purpose is hereby granted
+  without fee, provided that the above copyright notice appears in all copies and that both that
+  copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson
+  makes no representations about the suitability of this array for any purpose. It is provided
+  "as is" without express or implied warranty.
+
+The evaluation datasets used in eval/ (for example Nemotron-PII, CC-BY-4.0, and the
+Gretel and TAB corpora) are not shipped in the app or the skill.

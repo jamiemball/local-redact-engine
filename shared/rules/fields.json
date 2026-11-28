@@ -1,0 +1,110 @@
+{
+ "about": "Form-field and table-column keys. A value next to a sensitive label (Key: value), in a two-column key/value table, or under a sensitive table header, is redacted whole. Patterns are case-insensitive.",
+ "keys": [
+  {
+   "category": "PERSON",
+   "pattern": "^(?:(?:full|first|last|given|family|middle|sur|maiden|preferred|legal|client|customer|employee|staff|member|patient|tenant|landlord|applicant|claimant|policyholder|account holder|cardholder|beneficiary|borrower|guarantor|witness|contact|emergency contact|next of kin|insured|student|candidate|manager|supervisor|signatory)[ _-]?)?name$|^(?:employee|applicant|claimant|patient|tenant|landlord|policyholder|account holder|cardholder|beneficiary|borrower|guarantor|witness|contact person|next of kin|insured|signed by|prepared by|approved by|reviewed by|submitted by|requested by|attn|attention|signatory|assignee|owner)$"
+  },
+  {
+   "category": "ORGANISATION",
+   "pattern": "^(?:company|business|employer|organi[sz]ation|firm|firm[’']s|provider|vendor|supplier|client company|bank|insurer|lender|landlord company|agency|practice|school|university|institution|bill to|invoice to|sold to|insured|carrier|broker|contractor|subcontractor|tenant company|counterparty|name of organi[sz]ation|organi[sz]ation name|employer name|current employer|previous employer|company name)(?:[ _-]?name)?$"
+  },
+  {
+   "category": "REFERENCE",
+   "pattern": "^(?:(?:our |your )?ref(?:erence)?|ref\\.? ?no\\.?|account(?: no\\.?| number| id)?|policy(?: no\\.?| number| id)?|case(?: no\\.?| number| id)?|claim(?: no\\.?| number| id)?|invoice(?: no\\.?| number)?|member(?: no\\.?| number| id)|customer(?: no\\.?| number| id)|client(?: no\\.?| number| id)|employee(?: no\\.?| number| id)|staff(?: no\\.?| number| id)|patient(?: no\\.?| number| id)|mrn|medical record(?: no\\.?| number)|nhs(?: no\\.?| number)|ni(?: no\\.?| number)|national insurance(?: no\\.?| number)|ssn|social security(?: no\\.?| number)|passport(?: no\\.?| number)|licen[cs]e(?: no\\.?| number)|driver'?s licen[cs]e(?: no\\.?| number)?|tax(?: id| no\\.?| number| reference)|utr|vat(?: no\\.?| number)|iban|bban|swift(?: code)?|bic|sort code|routing(?: no\\.?| number)|card(?: no\\.?| number)|username|user ?id|login|password|pin|cvv|security code|ip address|device id|vehicle(?: reg(?:istration)?| id)|registration(?: no\\.?| number)?|(?:unique )?pupil(?: no\\.?| number)|upn|uln|unique learner number|student(?: no\\.?| number| id)|member(?:ship)?(?: no\\.?| number| id)?|supporter(?: no\\.?| number| id)|payroll(?: no\\.?| number| id)|order(?: no\\.?| number| id)|booking(?: no\\.?| number| ref(?:erence)?)|confirmation(?: no\\.?| number| code)?|ticket(?: no\\.?| number)|beneficiary number|health plan(?: beneficiary)? number|insurance(?: no\\.?| number)|dbs(?: certificate)?(?: no\\.?| number)?|company(?: no\\.?| number| reg(?:istration)?(?: no\\.?| number)?)|crn|ein|itin|sim(?: card)?(?: no\\.?| number)|imei|serial(?: no\\.?| number)|vin)$"
+  },
+  {
+   "category": "DATE_OF_BIRTH",
+   "pattern": "^(?:date of birth|dob|d\\.o\\.b\\.?|birth ?date|born)$"
+  },
+  {
+   "category": "ADDRESS",
+   "pattern": "^(?:(?:home|billing|shipping|postal|mailing|street|residential|correspondence|business|office|current|previous|permanent|stay)[ _-]?)?address(?: line ?\\d)?$|^(?:street|street and number|apt\\.?(?: no\\.?| number)?|apartment|flat|unit|suite|post ?code|zip(?: code)?|pin ?code|postal code)$"
+  },
+  {
+   "category": "PERSON",
+   "pattern": "^(?:payee|payer|account name|beneficiary name|tenant|landlord|guarantor|director|shareholder|next of kin|emergency contact|candidate|interviewee|interviewer|present|apologies|panel|attendees|user ?name|login name)$"
+  },
+  {
+   "category": "HEALTH",
+   "pattern": "^(?:blood (?:type|group)|diagnosis|medical conditions?|health conditions?|disability|allergies|medication|reason for absence|sickness reason)$"
+  },
+  {
+   "category": "LOCATION",
+   "pattern": "^(?:city|town|village|city ?/ ?town|city or town|county|province|state|region|place of birth|birth ?place|city of birth|town of birth|country of birth|city/town/village of birth|location|home town|hometown|place of residence|county of residence)$"
+  },
+  {
+   "category": "RELIGION",
+   "pattern": "^(?:religion|religious belief|religious beliefs|faith|denomination)$"
+  },
+  {
+   "category": "ETHNICITY",
+   "pattern": "^(?:ethnicity|ethnic origin|ethnic group|race|race ?/ ?ethnicity|race ethnicity|nationality and ethnicity)$"
+  },
+  {
+   "category": "SEXUALITY",
+   "pattern": "^(?:sexuality|sexual orientation)$"
+  },
+  {
+   "category": "POLITICS",
+   "pattern": "^(?:political (?:views?|opinions?|affiliation|party)|party membership)$"
+  },
+  {
+   "category": "TRADE_UNION",
+   "pattern": "^(?:trade union|union|union membership|union member)$"
+  },
+  {
+   "category": "PERSON",
+   "pattern": "^(?:fao|for the attention of|carer|key worker|social worker|caseworker|case worker|gp|consultant|doctor|nurse|teacher|class teacher|form tutor|line manager|chair|chaired by|reported by|raised by|completed by|author|owner|assigned to|contact|depositor|spouse|partner|parent|guardian|child|mother|father|son|daughter|husband|wife|referee|reference name|signature|signed|witness name|volunteer|attendee)$"
+  }
+ ],
+ "placeholderValue": "^(?:\\[.*\\]|n\\/?a|none|tbc|tbd|-+|_+|\\.{3,}|…|null|unknown|not applicable|yes|no)$",
+ "fieldLine": "^[ \\t>*-]*(?:\\*\\*|__)?([A-Za-z][A-Za-z .'/_-]{1,40}?)(?:\\*\\*|__)?\\s*[:：]\\s*(?:\\*\\*|__)?[ \\t]*([^\\n|]{1,120})$",
+ "inline": [
+  {
+   "category": "REFERENCE",
+   "value": "id",
+   "keys": "employee (?:id|no\\.?|number)|staff (?:id|no\\.?|number)|payroll (?:id|no\\.?|number)|member(?:ship)? (?:id|no\\.?|number)|customer (?:id|no\\.?|number)|client (?:id|no\\.?|number)|account (?:id|no\\.?|number)|policy (?:no\\.?|number)|claim (?:no\\.?|number)|case (?:no\\.?|number|ref(?:erence)?)|order (?:no\\.?|number)|invoice (?:no\\.?|number)|booking (?:ref(?:erence)?|no\\.?|number)|confirmation(?: (?:no\\.?|number|code))?|ticket (?:no\\.?|number)|ref(?:erence)?(?: no\\.?| number)?|our ref|your ref|supporter (?:no\\.?|number)|student (?:id|no\\.?|number)|patient (?:id|no\\.?|number)|beneficiary number|health plan beneficiary number|insurance (?:no\\.?|number)|company (?:no\\.?|number)|registration (?:no\\.?|number)|tax (?:id|code|reference)|utr|vat (?:no\\.?|number)|serial (?:no\\.?|number)|licen[cs]e (?:no\\.?|number)|certificate (?:no\\.?|number)|sim card (?:no\\.?|number)|imei"
+  },
+  {
+   "category": "NATIONAL_ID",
+   "value": "id",
+   "keys": "nhs (?:no\\.?|number)|ni (?:no\\.?|number)|national insurance (?:no\\.?|number)|passport (?:no\\.?|number)|ssn|social security (?:no\\.?|number)|(?:unique )?pupil (?:no\\.?|number)|upn|uln|driving licen[cs]e (?:no\\.?|number)|driver'?s licen[cs]e (?:no\\.?|number)|national id(?: number)?|id card (?:no\\.?|number)"
+  },
+  {
+   "category": "SECRET",
+   "value": "id",
+   "keys": "cvv2?|cvc2?|cv2|csc|card security code|security code|pin(?: number)?|passcode|key ?safe code|door code|alarm code|access code|entry code|gate code|keypad code|lock code"
+  },
+  {
+   "category": "RELIGION",
+   "value": "words",
+   "keys": "religion|religious beliefs?|faith"
+  },
+  {
+   "category": "ETHNICITY",
+   "value": "words",
+   "keys": "ethnicity|ethnic origin|race ethnicity|race/ethnicity|race"
+  },
+  {
+   "category": "SEXUALITY",
+   "value": "words",
+   "keys": "sexuality|sexual orientation"
+  },
+  {
+   "category": "POLITICS",
+   "value": "words",
+   "keys": "political (?:views?|opinions?|affiliation)"
+  },
+  {
+   "category": "HEALTH",
+   "value": "words",
+   "keys": "diagnosis|diagnosed with|medical conditions?|health conditions?|disability|allergies|allergic to|medication|current medication|prescribed|blood (?:type|group)"
+  },
+  {
+   "category": "LOCATION",
+   "value": "words",
+   "keys": "city of birth|place of birth|town of birth|birthplace|city/town/village of birth"
+  }
+ ]
+}

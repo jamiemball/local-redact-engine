@@ -1,0 +1,23 @@
+[
+ { "url": "http://schemas.openxmlformats.org/", "why": "Office Open XML namespace identifiers in SheetJS (compared as strings, never fetched)" },
+ { "url": "http://sheetjs.openxmlformats.org/", "why": "SheetJS namespace identifier (string comparison only)" },
+ { "url": "http://schemas.microsoft.com/office/", "why": "Office XML namespace identifiers in SheetJS" },
+ { "url": "http://purl.org/dc/", "why": "Dublin Core namespace identifiers in SheetJS document properties" },
+ { "url": "http://purl.oclc.org/ooxml/", "why": "Strict OOXML namespace identifiers in SheetJS" },
+ { "url": "http://www.w3.org/", "why": "XML, SVG, XHTML and XSLT namespace identifiers in pdf.js and SheetJS" },
+ { "url": "http://ns.adobe.com/", "why": "XMP and XFA namespace identifiers in pdf.js" },
+ { "url": "http://www.xfa.org/schema/", "why": "XFA form namespace identifiers in pdf.js" },
+ { "url": "https://cdn.jsdelivr.net/npm/tesseract.js@v", "why": "tesseract.js default worker path; unused (the app passes its embedded worker) and blocked by CSP" },
+ { "url": "https://cdn.jsdelivr.net/npm/tesseract.js-core@v", "why": "tesseract.js default engine path; unused (embedded engine) and blocked by CSP" },
+ { "url": "https://cdn.jsdelivr.net/npm/@tesseract.js-data/", "why": "tesseract.js default language-data path; unused (embedded English model) and blocked by CSP" },
+ { "url": "https://web.dev/cross-origin-isolation-guide/", "why": "Text of an ONNX Runtime warning message" },
+ { "url": "https://github.com/zloirock/core-js", "why": "Comment and licence text from the core-js polyfills bundled in pdf.js legacy" },
+ { "url": "http://${", "why": "pdf.js link normalisation (turns 'www.x.y' into a URL string for PDF link annotations; nothing is fetched)" },
+ { "url": "http://example.com", "exact": true, "why": "pdf.js URL-parsing base used for validation only" },
+ { "url": "https://foo.bar", "exact": true, "why": "pdf.js URL-parsing base used for validation only" },
+ { "url": "https://x", "exact": true, "why": "core-js URL polyfill feature test (string only)" },
+ { "url": "https://a", "exact": true, "why": "core-js URL polyfill feature test (string only)" },
+ { "url": "https://a#", "exact": true, "why": "core-js URL polyfill feature test (string only)" },
+ { "url": "https://a@b", "exact": true, "why": "core-js URL polyfill feature test (string only)" },
+ { "url": "https://a/c%20d?a=1&c=3", "exact": true, "why": "core-js URL polyfill feature test (string only)" }
+]

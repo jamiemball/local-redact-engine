@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+{{THEME}}
+<title>Local Redact Engine</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" class="sr" aria-hidden="true">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v11h-17z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M14 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 6.5l2.5 2.5M13.5 9l2 2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><rect x="13" y="5" width="4" height="4"/><rect x="7" y="15" width="4" height="4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v12M6.5 10l5.5 5.5 5.5-5.5M4 20.5h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12"/><path d="M15.5 8.5v-5h-12v12h5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 13.5 4 8.5l5-5"/><path d="M4 8.5h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+</svg>
+
+<div class="app">
+<header class="head">
+  <h1 class="sr">Local Redact Engine</h1>
+  <div class="nav" role="tablist" aria-label="What to do">
+    <button role="tab" id="t-redact" aria-selected="true" aria-controls="redact">Redact</button>
+    <button role="tab" id="t-restore" aria-selected="false" aria-controls="restore" tabindex="-1">Restore</button>
+  </div>
+</header>
+
+<main id="main" class="box">
+  <div id="loadline" class="loadline" aria-hidden="true"><span></span></div>
+
+  <!-- ============ Redact ============ -->
+  <section id="redact" class="panel" role="tabpanel" aria-labelledby="t-redact">
+    <div id="compose" class="view">
+      <div id="box" class="body compose">
+        <label for="paste" class="sr">Text to redact</label>
+        <textarea id="paste" placeholder="Paste text or drop files to redact"></textarea>
+        <div class="files">
+          <ul id="chips" class="filelist" aria-label="Files" aria-live="polite"></ul>
+          <div class="addrow">
+            <label class="btn" for="pick"><svg class="i"><use href="#i-folder"/></svg><span id="pick-label">Browse files</span></label>
+            <input id="pick" type="file" multiple class="sr" accept=".pdf,.docx,.xlsx,.xls,.ods,.csv,.pptx,.md,.markdown,.txt,.png,.jpg,.jpeg">
+            <span class="types">PDF, Word, Excel, PowerPoint, CSV, text, PNG and JPG</span>
+          </div>
+        </div>
+      </div>
+      <datalist id="suggest"></datalist>
+      <p id="offer" class="offer" hidden></p>
+      <div id="options" class="options" hidden>
+        <span class="lab" id="extras-l">Also redact</span>
+        <div class="row" role="group" aria-labelledby="extras-l">
+          <button type="button" class="btn toggle" data-extra="JOB_TITLE" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg>Job titles</button>
+          <button type="button" class="btn toggle" data-extra="DATE" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg>Dates</button>
+          <button type="button" class="btn toggle" data-extra="MONEY" aria-pressed="false"><svg class="i"><use href="#i-check"/></svg>Money</button>
+        </div>
+        <label class="lab" for="always-in">Always redact</label><div id="always" class="field chipin"></div>
+        <label class="lab" for="never-in">Never redact</label><div id="never" class="field chipin"></div>
+        <span class="lab"></span><label class="check"><input type="checkbox" id="remember"><span class="tick" aria-hidden="true"></span>Remember these lists on this device</label>
+      </div>
+      <div class="cmd">
+        <div class="modebox">
+        <div class="seg modes" role="radiogroup" aria-label="How to redact" aria-describedby="mode-help">
+          <button type="button" role="radio" class="mode" data-mode="anonymise" aria-checked="true">Anonymise</button>
+          <button type="button" role="radio" class="mode" data-mode="pseudonymise" aria-checked="false">Pseudonymise</button>
+        </div>
+        <span id="mode-help" class="hint"></span>
+        </div>
+        <div class="act">
+        <button id="opts-btn" class="btn" type="button" aria-expanded="false" aria-controls="options"><svg class="i"><use href="#i-sliders"/></svg>Options<span id="opts-sum" class="sum"></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+        <span class="grow"></span>
+        <span id="ask" class="status ask"></span>
+        <span id="engine" class="status" role="status"></span>
+        <button id="go" class="btn primary big" type="button">Redact<svg class="i"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="working" class="view" hidden>
+      <div class="body">
+        <h2 id="work-what" class="title"></h2>
+        <p id="work-stage" class="lead" role="status"></p>
+        <div class="bar" aria-hidden="true"><span id="work-line"></span></div>
+        <ul id="work-docs" class="steps"></ul>
+      </div>
+      <div class="cmd"><span class="grow"></span><button id="work-cancel" class="btn" type="button">Cancel</button></div>
+    </div>
+
+    <div id="result" class="view" hidden>
+      <div class="res">
+        <div class="body">
+          <h2 id="done-title" class="title" tabindex="-1"></h2>
+          <p id="done-sub" class="lead"></p>
+          <div id="doc-tabs" class="tabs" role="tablist" aria-label="Documents"></div>
+          <div id="docs"></div>
+        </div>
+        <aside id="side" class="side" hidden><div id="suggestions"></div><div id="keycard"></div></aside>
+      </div>
+      <div class="cmd">
+        <button id="edit" class="btn ghost" type="button"><svg class="i"><use href="#i-back"/></svg>Back</button>
+        <button id="again" class="btn ghost" type="button">Start again</button>
+        <span class="grow"></span>
+        <button id="review" class="btn" type="button"><svg class="i"><use href="#i-eye"/></svg>Review</button>
+        <button id="copy-all" class="btn" type="button"><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+        <button id="dl-all" class="btn primary big" type="button"><span id="dl-label">Download</span><svg class="i"><use href="#i-download"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Restore ============ -->
+  <section id="restore" class="panel" role="tabpanel" aria-labelledby="t-restore" hidden>
+    <div id="rcompose" class="view">
+      <div id="rbox" class="body compose">
+        <label for="rpaste" class="sr">The redacted text</label>
+        <textarea id="rpaste" placeholder="Paste the redacted text to put the details back"></textarea>
+        <div class="files">
+          <ul id="rchips" class="filelist" aria-label="Key file"></ul>
+          <p id="rinfo" class="types"></p>
+        </div>
+      </div>
+      <div class="cmd">
+        <label class="btn" for="rpick"><svg class="i"><use href="#i-key"/></svg>Add key file</label>
+        <input id="rpick" type="file" class="sr" accept=".lre-key,.json,.md,.markdown,.txt">
+        <span class="grow"></span>
+        <span id="rask" class="status ask"></span>
+        <button id="rgo" class="btn primary big" type="button">Restore<svg class="i"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div id="rdone-view" class="view" hidden>
+      <div class="body"><div id="rout"></div></div>
+      <div class="cmd">
+        <button id="rback" class="btn ghost" type="button"><svg class="i"><use href="#i-back"/></svg>Restore another</button>
+        <span class="grow"></span>
+        <button id="rcopy" class="btn" type="button"><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+        <button id="rdl" class="btn primary big" type="button">Download<svg class="i"><use href="#i-download"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="local"><svg class="i"><use href="#i-lock"/></svg>Runs in this browser tab. Your files are never uploaded.
+    <a id="offline" href="" download="local-redact-engine.html" hidden title="Saves this page as one file that opens from your computer and works with no connection. Originals kept here stay with this site: save a key file to restore in the downloaded copy.">Download to use offline ({{SIZE}} MB)</a></p>
+  <p class="credits"><a class="name" href="{{AUTHOR}}" target="_blank" rel="noopener noreferrer">Jamie Ball</a><span>Local Redact Engine <span class="ver">v<span data-version></span></span></span><span>Apache-2.0</span>
+    <a href="{{REPO}}" target="_blank" rel="noopener noreferrer"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+    <button id="theme" class="theme" type="button" aria-label="Switch to dark theme"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button></p>
+  <details class="notices"><summary>Third-party notices</summary><pre>{{NOTICE}}</pre></details>
+</footer>
+</div>
+
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="vhead">
+    <h2 id="viewer-title"></h2>
+    <div class="vnav"><button id="v-prev" class="btn ghost icon" type="button" aria-label="Previous document">←</button><span id="v-pos" class="types"></span><button id="v-next" class="btn ghost icon" type="button" aria-label="Next document">→</button></div>
+    <button data-close class="btn" type="button">Close</button>
+  </div>
+  <p id="viewer-help" class="legend"></p>
+  <div id="viewer-status" class="vstatus"></div>
+  <div id="viewer-body" class="reader"></div>
+  <details id="viewer-list"><summary>What was removed</summary><ul id="removed" class="plain"></ul></details>
+</dialog>
+{{SCRIPTS}}
+</body>
+</html>
